@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Meadow Pairs | Ecology fieldbook</title>
+  <style>
+    body {
+      margin: 3vw auto;
+      max-width: 960px;
+      padding: 0 4vw;
+      background: #fcf6e6;
+      color: #243f32;
+      font: 17px/1.45 system-ui;
+    }
+    header,
+    section,
+    label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    header {
+      font: bold 14px monospace;
+      border-bottom: 1px solid;
+      padding-bottom: 14px;
+    }
+    h1 {
+      font: normal clamp(38px, 6vw, 76px)/1 Georgia;
+      letter-spacing: -2px;
+      margin: 22px 0 10px;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    article,
+    aside {
+      padding: 18px;
+      background: #fffef6;
+      border-radius: 18px;
+    }
+    article {
+      color: #fbf5df;
+      background: #1d473b;
+    }
+    svg {
+      width: 100%;
+      display: block;
+    }
+    button {
+      font: inherit;
+      border: 1px solid;
+      border-radius: 30px;
+      padding: 10px 14px;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #e8bd5d;
+      color: #182e24;
+    }
+    output {
+      font: 42px Georgia;
+      color: #ffda87;
+    }
+    small {
+      font: 14px monospace;
+    }
+    label {
+      margin: 6px 0;
+    }
+    input {
+      width: 100%;
+      accent-color: #27674c;
+    }
+    summary {
+      cursor: pointer;
+    }
+    details {
+      border-top: 1px solid;
+      margin-top: 18px;
+      padding: 12px 0;
+    }
+    p {
+      margin: 12px 0 18px;
+    }
+    @media (max-width: 680px) {
+      main {
+        grid-template-columns: auto;
+      }
+      section {
+        flex-wrap: wrap;
+      }
+      article svg {
+        max-height: 210px;
+      }
+    }
+  </style>
+  <header>MEADOW PAIRS <span>FIELD NOTES / ECOLOGY</span></header>
+  <h1>Same species. Same diversity?</h1>
+  <p>
+    Choose two flowers at random without replacement. What is the chance they
+    belong to different species?
+  </p>
+  <main>
+    <article>
+      <section><small id="total"></small><output id="odds"></output></section>
+      <svg
+        viewBox="0 0 360 252"
+        id="bed"
+        role="img"
+        aria-label="Illustrative meadow with a distinct flower symbol per species"
+      ></svg>
+      <div id="counts"></div>
+    </article>
+    <aside>
+      <section>
+        <button id="even">Even meadow</button
+        ><button id="dominant">One dominates</button>
+      </section>
+      <div id="controls"></div>
+      <section>
+        <button id="pin">Pin meadow</button><small id="rich"></small>
+      </section>
+    </aside>
+  </main>
+  <p id="diff" aria-live="polite"></p>
+  <details>
+    <summary>Audit the pair count</summary>
+    <p id="calc"></p>
+    We count unordered pairs. For n individuals there are n(n−1)/2 choices.
+    Apply the same rule to each species and subtract those same-species pairs
+    from the total. Each flower is equally likely to be picked. This synthetic
+    example illustrates evenness. It ignores spatial clustering and
+    detectability and cannot establish habitat quality. All plant symbols are
+    fictional. No field data.
+  </details>
+  <script src="app.js"></script>
+</html>
